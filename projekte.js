@@ -112,23 +112,6 @@ const PROJEKTE = [
     },
 
     {
-        ordner: "116-HGK",
-        titel: "Haus HGK | Köln",
-        untertitel: "Neubau eines Wohn- und Atelierhauses in Köln-Bayenthal",
-        auftraggeber: "Privat",
-        ort: "Köln",
-        bgf: "450 m²",
-        lph: "1-3",
-        status: "2024 abgeschlossen",
-        team: "Bartosz Czempiel und Lisa Donnerhack",
-        fotos: "",
-        auszeichnung: "",
-        beschreibung: "",
-        bilder: 3
-    },
-
-
-    {
         ordner: "117-ODZD",
         titel: "Opernhaus ODZD | Düsseldorf",
         untertitel: "Opernhaus der Zukunft in Düsseldorf",
@@ -144,25 +127,24 @@ const PROJEKTE = [
         bilder: 3
     },
 
-{
-        ordner: "120-HDS",
-        titel: "Haus HDS | Köln",
-        untertitel: "Umbau eines Einfamilienhauses",
+
+    {
+        ordner: "116-HGK",
+        titel: "Haus HGK | Köln",
+        untertitel: "Neubau eines Wohn- und Atelierhauses in Köln-Bayenthal",
         auftraggeber: "Privat",
         ort: "Köln",
-        bgf: "350 m²",
-        lph: "1-8",
-        status: "laufendes Projekt",
-        team: "DCA Architekten (Köln) in Zusammenarbeit mit sopha Architekten (Köln)",
+        bgf: "450 m²",
+        lph: "1-3",
+        status: "2024 abgeschlossen",
+        team: "Bartosz Czempiel und Lisa Donnerhack",
         fotos: "",
         auszeichnung: "",
         beschreibung: "",
-        bilder: 12
+        bilder: 3
     },
 
-
-
-    {
+{
         ordner: "118-GZN",
         titel: "Gemeindezentrum GZN | Neuss",
         untertitel: "Neubau Gemeindezentrum Nordstadt in Neuss",
@@ -179,25 +161,25 @@ const PROJEKTE = [
     },
 
 
-     {
-        ordner: "110-VRD",
-        titel: "Haus VRD | Duisburg",
-        untertitel: "Neubau eines Einfamilienhauses",
+
+    {
+        ordner: "120-HDS",
+        titel: "Haus HDS | Köln",
+        untertitel: "Umbau eines Einfamilienhauses",
         auftraggeber: "Privat",
-        ort: "Duisburg",
-        bgf: "220 m²",
-        lph: "1-4 HOAI",
-        status: "fertiggestellt",
-        team: "Lisa Donnerhack, Bartosz Czempiel und Philipp Euler<br>Visualisierung: DCA Architekten",
+        ort: "Köln",
+        bgf: "350 m²",
+        lph: "1-8",
+        status: "laufendes Projekt",
+        team: "DCA Architekten (Köln) in Zusammenarbeit mit sopha Architekten (Köln)",
         fotos: "",
         auszeichnung: "",
         beschreibung: "",
-        bilder: 2
-        },
+        bilder: 12
+    },
 
 
-
-        {
+     {
         ordner: "040-VVW",
         titel: "Wohnhochhaus VVW | Köln",
         untertitel: "Neubau von vier Wohn(hoch)häusern in Köln",
@@ -214,24 +196,8 @@ const PROJEKTE = [
         },
 
 
-    {
-        ordner: "112-DHC",
-        titel: "Doppelhaus DHC | Lippstadt",
-        untertitel: "Neubau eines Doppelhauses",
-        auftraggeber: "Privat",
-        ort: "Lippstadt",
-        bgf: "2 × 180 m²",
-        lph: "1-3 HOAI",
-        status: "2022 abgeschlossen",
-        team: "Bartosz Czempiel, Lisa Donnerhack und Philipp Euler<br>Visualisierung: DCA Architekten",
-        fotos: "",
-        auszeichnung: "",
-        beschreibung: "",
-        bilder: 2
-        },
 
-
-    {
+        {
         ordner: "026-SLM",
         titel: "Haus SLM | Solingen",
         untertitel: "Umbau und Aufstockung eines Einfamilienhauses",
@@ -247,8 +213,8 @@ const PROJEKTE = [
         bilder: 16
     },
 
-   
-        {
+
+    {
         ordner: "108-KKV",
         titel: "Pfarrheim KKV | Velbert",
         untertitel: "Neubau eines Pfarrheims",
@@ -262,6 +228,40 @@ const PROJEKTE = [
         auszeichnung: "2. Preis beim beschränkten Realisierungswettbewerb",
         beschreibung: "Das geplante Pfarrheim soll den vorhandenen Gebäude-Bestand behutsam ergänzen. Der Eingang wird über einen kleinen Vorplatz erreicht, wobei der Empfangsbereich durch seine bauliche Überhöhung den Zugang prägnant markiert. Man betritt das Gebäude über einen Windfang, der in das Foyer führt, an das der Gemeindesaal unmittelbar angegliedert ist. Durch die variablen Verbindungstüren können Saal und Foyer bedarfsgerecht verbunden und als Begegnungszone genutzt werden. Der Pfarrsaal erhält eine Blickbeziehung zum Vorplatz, wohin sich dieser auch öffnen lässt, um bei Festen oder Veranstaltungen die Öffentlichkeit einladend einzubeziehen. Das Bodenniveau im vorderen Bereich des Pfarrheims mit Foyer, Pfarrsaal und Küche hält sich ebenerdig zum Vorplatz, während der hintere Teil mit den Verwaltungs- und Nebenräumen - verbunden über eine leichte, barrierefreie Anrampung - dem Niveau der alten Sakristei angeglichen ist. Dadurch erfolgt baulich zum einen eine bedachte, subtile Würdigung und Einbindung des alten Bauteils (Sakristei), als auch eine sinnvolle, funktionale Untergliederung des neuen Gebäudes in zwei thematische Teile. Die Fassade besteht aus Mauerwerksziegeln in Beige-Grau, die sich farblich an der Natursteinfassade des Kirchenbauwerks orientieren.",
         bilder: 2
+        },
+
+
+    {
+        ordner: "110-VRD",
+        titel: "Haus VRD | Duisburg",
+        untertitel: "Neubau eines Einfamilienhauses",
+        auftraggeber: "Privat",
+        ort: "Duisburg",
+        bgf: "220 m²",
+        lph: "1-4 HOAI",
+        status: "fertiggestellt",
+        team: "Lisa Donnerhack, Bartosz Czempiel und Philipp Euler<br>Visualisierung: DCA Architekten",
+        fotos: "",
+        auszeichnung: "",
+        beschreibung: "",
+        bilder: 2
+        },
+
+   
+        {
+        ordner: "025-OCT",
+        titel: "Bürogebäude OCT | Hilden",
+        untertitel: "Neubau eines Büro- und Geschäftshauses",
+        auftraggeber: "Octans GmbH",
+        ort: "Hilden",
+        bgf: "925 m²",
+        lph: "1-4 HOAI",
+        status: "2014 fertiggestellt",
+        team: "Bartosz Czempiel, Sebastian Filla und Jutta Klare",
+        fotos: "",
+        auszeichnung: "",
+        beschreibung: "",
+        bilder: 3
         },
 
         {
@@ -281,19 +281,19 @@ const PROJEKTE = [
         },
 
 {
-        ordner: "025-OCT",
-        titel: "Bürogebäude OCT | Hilden",
-        untertitel: "Neubau eines Büro- und Geschäftshauses",
-        auftraggeber: "Octans GmbH",
-        ort: "Hilden",
-        bgf: "925 m²",
-        lph: "1-4 HOAI",
-        status: "2014 fertiggestellt",
-        team: "Bartosz Czempiel, Sebastian Filla und Jutta Klare",
+        ordner: "112-DHC",
+        titel: "Doppelhaus DHC | Lippstadt",
+        untertitel: "Neubau eines Doppelhauses",
+        auftraggeber: "Privat",
+        ort: "Lippstadt",
+        bgf: "2 × 180 m²",
+        lph: "1-3 HOAI",
+        status: "2022 abgeschlossen",
+        team: "Bartosz Czempiel, Lisa Donnerhack und Philipp Euler<br>Visualisierung: DCA Architekten",
         fotos: "",
         auszeichnung: "",
         beschreibung: "",
-        bilder: 3
+        bilder: 2
         },
 
 {
@@ -394,3 +394,14 @@ const PROJEKTE = [
     //     bilder: 10
     // },
 ];
+
+// Reihenfolge ohne Saison-Kachel: GZN rückt vor die Oper (EAK, KHN, GZN, ODZD),
+// damit die Oper im vierspaltigen Raster oben rechts bleibt und die Kacheln versetzt sind.
+(function () {
+    const k = SAISON_KACHEL;
+    const sichtbar = k.aktiv && !(k.bis && new Date() > new Date(k.bis + "T23:59:59"));
+    if (sichtbar) return;
+    const gzn = PROJEKTE.findIndex(p => p.ordner === "118-GZN");
+    const oper = PROJEKTE.findIndex(p => p.ordner === "117-ODZD");
+    if (gzn > oper && oper >= 0) PROJEKTE.splice(oper, 0, PROJEKTE.splice(gzn, 1)[0]);
+})();
