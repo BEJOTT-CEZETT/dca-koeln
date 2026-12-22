@@ -31,3 +31,6 @@ projekte/*/archiv/
 archiv*/
 original/
 magnific/
+
+# Interne Anleitung, nicht veroeffentlichen
+/ANLEITUNG.txt
