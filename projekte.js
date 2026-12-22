@@ -249,6 +249,22 @@ const PROJEKTE = [
 
    
         {
+        ordner: "108-KKV",
+        titel: "Pfarrheim KKV | Velbert",
+        untertitel: "Neubau eines Pfarrheims",
+        auftraggeber: "Katholische Kirchengemeinde St. Michael und Paulus",
+        ort: "Velbert",
+        bgf: "500 m²",
+        lph: "beschränkter Wettbewerb",
+        status: "2019 abgeschlossen",
+        team: "Bartosz Czempiel und Matthias Weber<br>Visualisierung: DCA Architekten",
+        fotos: "",
+        auszeichnung: "2. Preis beim beschränkten Realisierungswettbewerb",
+        beschreibung: "Das geplante Pfarrheim soll den vorhandenen Gebäude-Bestand behutsam ergänzen. Der Eingang wird über einen kleinen Vorplatz erreicht, wobei der Empfangsbereich durch seine bauliche Überhöhung den Zugang prägnant markiert. Man betritt das Gebäude über einen Windfang, der in das Foyer führt, an das der Gemeindesaal unmittelbar angegliedert ist. Durch die variablen Verbindungstüren können Saal und Foyer bedarfsgerecht verbunden und als Begegnungszone genutzt werden. Der Pfarrsaal erhält eine Blickbeziehung zum Vorplatz, wohin sich dieser auch öffnen lässt, um bei Festen oder Veranstaltungen die Öffentlichkeit einladend einzubeziehen. Das Bodenniveau im vorderen Bereich des Pfarrheims mit Foyer, Pfarrsaal und Küche hält sich ebenerdig zum Vorplatz, während der hintere Teil mit den Verwaltungs- und Nebenräumen - verbunden über eine leichte, barrierefreie Anrampung - dem Niveau der alten Sakristei angeglichen ist. Dadurch erfolgt baulich zum einen eine bedachte, subtile Würdigung und Einbindung des alten Bauteils (Sakristei), als auch eine sinnvolle, funktionale Untergliederung des neuen Gebäudes in zwei thematische Teile. Die Fassade besteht aus Mauerwerksziegeln in Beige-Grau, die sich farblich an der Natursteinfassade des Kirchenbauwerks orientieren.",
+        bilder: 2
+        },
+
+        {
         ordner: "105-BRV",
         titel: "Bürokomplex BRV | Netphen",
         untertitel: "Modernisierung und Umnutzung eines Bürogebäudes in Netphen",
@@ -262,22 +278,6 @@ const PROJEKTE = [
         auszeichnung: "",
         beschreibung: "",
         bilder: 3
-        },
-
-        {
-        ordner: "103-HAK",
-        titel: "Gemeindehaus HAK | Haan",
-        untertitel: "Sanierung und Erweiterung eines Gemeindehauses",
-        auftraggeber: "Evangelische Kirchengemeinde Haan",
-        ort: "Haan",
-        bgf: "550 m²",
-        lph: "beschränkter Wettbewerb",
-        status: "2018 abgeschlossen",
-        team: "Lisa Donnerhack, Bartosz Czempiel und Nicolas Draht in Zusammenarbeit mit Uli Moll, Strauchwerk Landschaftsarchitekten, Düsseldorf<br>Visualisierung: DCA Architekten",
-        fotos: "",
-        auszeichnung: "Anerkennung beim beschränkten Realisierungswettbewerb",
-        beschreibung: "Der neue Erweiterungsbau für das 'Haus an der Kirche' ergänzt als dritter Baustein die beiden bestehenden Bauten, Kirche und Gemeindehaus, behutsam zu einem zusammenhängenden, wiedererkennbaren Ensemble. Der Entwurf würdigt die Architektur seiner bestehenden Umgebung und greift spezifische Charakteristika gezielt auf. Die Kubatur des neuen Gemeindesaals nimmt die Vorderkante des Kirchenturms bündig auf. Seitlich springt der Neubau gegenüber dem alten Gemeindehaus aus der Flucht hervor, um vom Straßenraum gesehen deutlicher in Erscheinung zu treten und dem Vorplatz entgegen zu ragen. Das neue Gebäude orientiert sich in seiner Konstruktion aus Holz am Bestandsbau des Gemeindehauses und erhält eine Fassade aus Holzschalung. Die Höhenentwicklung und die beiden gegenläufigen Dachneigungen des Neubaus antworten nicht nur auf die funktionalen Anforderungen darunter, sondern sind zudem Ausdruck der Intention, einen formalen Bezug zu den beiden anderen Gebäuden herzustellen und mit diesen eine zusammenhängende Dachlandschaft zu bilden. Der Entwurf greift dieses Thema aus dem Bestand auf und interpretiert es damit neu. Im höheren, zweigeschossigen Teil des Neubaus befinden sich ebenerdig das Foyer und darüber die Galerie. Die räumliche Überhöhung an dieser Stelle symbolisiert auch die Eingangssituation und dient dem Gebäude dazu, aus zweiter Reihe prägnant wahrgenommen zu werden. Unter dem hinteren der beiden geneigten Dachteile befindet sich der große, eigentliche Gemeindesaal. Der flache Gebäudeteil beherbergt zusammengefasst alle dienenden Funktionen. Der Neubau vermittelt subtil zwischen seinen beiden anderen Ensemblemitgliedern. Es entsteht ein markanter, anziehender und identitätsstiftender Ort, der durch seine einfühlsame und dennoch aussagekräftige Architektur zum Mittelpunkt der Gemeinde und der Nachbarschaft wird.",
-        bilder: 7
         },
 
 {
@@ -294,6 +294,22 @@ const PROJEKTE = [
         auszeichnung: "",
         beschreibung: "",
         bilder: 3
+        },
+
+{
+        ordner: "103-HAK",
+        titel: "Gemeindehaus HAK | Haan",
+        untertitel: "Sanierung und Erweiterung eines Gemeindehauses",
+        auftraggeber: "Evangelische Kirchengemeinde Haan",
+        ort: "Haan",
+        bgf: "550 m²",
+        lph: "beschränkter Wettbewerb",
+        status: "2018 abgeschlossen",
+        team: "Lisa Donnerhack, Bartosz Czempiel und Nicolas Draht in Zusammenarbeit mit Uli Moll, Strauchwerk Landschaftsarchitekten, Düsseldorf<br>Visualisierung: DCA Architekten",
+        fotos: "",
+        auszeichnung: "Anerkennung beim beschränkten Realisierungswettbewerb",
+        beschreibung: "Der neue Erweiterungsbau für das 'Haus an der Kirche' ergänzt als dritter Baustein die beiden bestehenden Bauten, Kirche und Gemeindehaus, behutsam zu einem zusammenhängenden, wiedererkennbaren Ensemble. Der Entwurf würdigt die Architektur seiner bestehenden Umgebung und greift spezifische Charakteristika gezielt auf. Die Kubatur des neuen Gemeindesaals nimmt die Vorderkante des Kirchenturms bündig auf. Seitlich springt der Neubau gegenüber dem alten Gemeindehaus aus der Flucht hervor, um vom Straßenraum gesehen deutlicher in Erscheinung zu treten und dem Vorplatz entgegen zu ragen. Das neue Gebäude orientiert sich in seiner Konstruktion aus Holz am Bestandsbau des Gemeindehauses und erhält eine Fassade aus Holzschalung. Die Höhenentwicklung und die beiden gegenläufigen Dachneigungen des Neubaus antworten nicht nur auf die funktionalen Anforderungen darunter, sondern sind zudem Ausdruck der Intention, einen formalen Bezug zu den beiden anderen Gebäuden herzustellen und mit diesen eine zusammenhängende Dachlandschaft zu bilden. Der Entwurf greift dieses Thema aus dem Bestand auf und interpretiert es damit neu. Im höheren, zweigeschossigen Teil des Neubaus befinden sich ebenerdig das Foyer und darüber die Galerie. Die räumliche Überhöhung an dieser Stelle symbolisiert auch die Eingangssituation und dient dem Gebäude dazu, aus zweiter Reihe prägnant wahrgenommen zu werden. Unter dem hinteren der beiden geneigten Dachteile befindet sich der große, eigentliche Gemeindesaal. Der flache Gebäudeteil beherbergt zusammengefasst alle dienenden Funktionen. Der Neubau vermittelt subtil zwischen seinen beiden anderen Ensemblemitgliedern. Es entsteht ein markanter, anziehender und identitätsstiftender Ort, der durch seine einfühlsame und dennoch aussagekräftige Architektur zum Mittelpunkt der Gemeinde und der Nachbarschaft wird.",
+        bilder: 7
         },
 
 {
