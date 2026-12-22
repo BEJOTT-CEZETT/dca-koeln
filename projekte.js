@@ -41,13 +41,20 @@ const HERO_BILDER = [
     "DCA (38).jpg",
     "DCA (39).jpg",
     "DCA (4).jpg",
-    "DCA (40 ).jpg",
+    "DCA (40).jpg",
+    "DCA (41).jpg",
     "DCA (5).jpg",
     "DCA (6).jpg",
     "DCA (7).jpg",
     "DCA (8).jpg",
     "DCA (9).jpg",
 ];
+
+// Bildausschnitt einzelner Hero-Bilder (waagerecht senkrecht), sonst mittig.
+// Höherer zweiter Wert = mehr vom unteren Bildrand sichtbar.
+const HERO_AUSSCHNITT = {
+    "DCA (17).jpg": "50% 78%",
+};
 
 // ============================================
 // SAISON-KACHEL (Weihnachtsgruß)

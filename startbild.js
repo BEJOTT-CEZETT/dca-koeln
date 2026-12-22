@@ -61,6 +61,7 @@
         img.className = 'hero-slide';
         img.alt = 'DCA Architekten';
         img.decoding = 'async';
+        if (typeof HERO_AUSSCHNITT !== 'undefined' && HERO_AUSSCHNITT[s.datei]) img.style.objectPosition = HERO_AUSSCHNITT[s.datei];
         img.onload = () => { if (gewuenscht === i && aktuell !== i) einblenden(i); };
         img.src = 'hero/' + s.datei;
         hero.insertBefore(img, hero.querySelector('.hero-nav'));
