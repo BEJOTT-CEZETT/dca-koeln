@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Werkliste | DCA Architekten</title>
+    <meta name="description" content="Werkliste von DCA Architekten Köln: realisierte Projekte, Wettbewerbe und laufende Bauvorhaben.">
+    <link rel="canonical" href="https://www.dca.koeln/werkliste.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Werkliste | DCA Architekten">
+    <meta property="og:description" content="Werkliste von DCA Architekten Köln: realisierte Projekte, Wettbewerbe und laufende Bauvorhaben.">
+    <meta property="og:url" content="https://www.dca.koeln/werkliste.html">
+    <meta property="og:image" content="https://www.dca.koeln/hero/DCA%20(1).jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="startbild.css?v=202612221045">
+    <style>
+        .werkliste-page {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 4rem 3rem 8rem;
+        }
+        .werkliste-page h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 4rem;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            text-transform: uppercase;
+        }
+        .werk-item {
+            max-width: 72rem; /* etwa so breit wie der Büroname in der Kopfzeile */
+            margin-left: auto;
+            margin-right: auto;
+            padding: 2.5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.15);
+            text-align: center;
+        }
+        .werk-inhalt h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.4rem;
+            color: #000;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            text-transform: uppercase;
+        }
+        .werk-inhalt h3 a {
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.25em;
+        }
+        .werk-inhalt h3 a:hover { opacity: 0.6; }
+        .werk-inhalt p {
+            font-size: 1.6rem;
+            line-height: 1.6;
+            color: #000;
+            margin-bottom: 0.2rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            letter-spacing: 0.02em;
+        }
+        .werk-inhalt .kooperation {
+            font-size: 1.4rem;
+            color: #000;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 1.4rem;
+            color: rgba(0,0,0,0.35);
+            margin-top: 4rem;
+            padding-top: 2rem;
+        }
+        /* Mobil: Zeilen unter dem Projekttitel im Light-Schnitt (wie auf den Projektseiten) */
+        @media (max-width: 900px) {
+            .werk-inhalt p { font-weight: 300; }
+        }
+        @media (max-width: 600px) {
+            .werkliste-page { padding: 3rem 1.5rem 8rem; }
+            .werkliste-page h1 { font-size: 1.6rem; margin-top: 3rem; }
+            .werk-inhalt h3 { font-size: 1.4rem; }
+            .werk-inhalt p { font-size: 1.4rem; }
+            .werk-inhalt .kooperation { font-size: 1.3rem; }
+        }
+        /* Mobil: normaler Fließtext im Light-Schnitt; Fettes bleibt fett */
+        @media (max-width: 900px) {
+            body { font-weight: 300; }
+            strong, b { font-weight: 700; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="site-header">
+        <h1><a href="index.html" style="color:inherit;text-decoration:none;">Donnerhack Czempiel Architekten</a></h1>
+        <div class="subtitle">Bau- und Raumgestaltung Köln</div>
+    </header>
+
+    <!-- Startbild: ausgeblendet, bis man am Seitenanfang nach oben scrollt (startbild.js) -->
+    <div class="hero" id="hero" data-unterseite hidden>
+        <!-- Navigations-Pfeile -->
+        <button type="button" class="hero-nav hero-nav-left" id="heroPrev" aria-label="Vorheriges Bild">
+            <span class="hero-pfeil" aria-hidden="true">&#8249;</span>
+        </button>
+        <button type="button" class="hero-nav hero-nav-right" id="heroNext" aria-label="Nächstes Bild">
+            <span class="hero-pfeil" aria-hidden="true">&#8250;</span>
+        </button>
+        <div class="scroll-hint" id="scrollHint">
+            <span>Scrollen</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </div>
+
+    <main style="padding-top: 9rem;">
+        <div class="werkliste-page">
+            <h1>Werkliste</h1>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2026 | Dreifaltigkeitshaus DFH</h3>
+                    <p>Umbau und energetische Sanierung des ev. Dreifaltigkeitshauses | Koblenz-Karthause</p>
+                    <p>Ev. Kirchengemeinde | LPH 1–3 | Sakralbau | Bauen im Bestand | laufendes Projekt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/120-HDS/index.html">2026 | Haus HDS</a></h3>
+                    <p>Umbau eines Einfamilienhauses | Köln</p>
+                    <p>Privat | 350 m² | LPH 1–8 | Wohnen | Bauen im Bestand | laufendes Projekt</p>
+
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2026 | Haus WJS</h3>
+                    <p>Umbau einer Doppelhaushälfte | Köln-Sürth</p>
+                    <p>Privat | 145 m² | LPH 1–4 | Wohnen | Bauen im Bestand | laufendes Projekt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/117-ODZD/index.html">2025 | Opernhaus ODZD</a></h3>
+                    <p>Opernhaus der Zukunft in Düsseldorf</p>
+                    <p>Stadt Düsseldorf und die Deutsche Oper am Rhein | 38.000 m² | internationaler, nichtoffener Realisierungswettbewerb | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/118-GZN/index.html">2025 | Gemeindezentrum GZN</a></h3>
+                    <p>2. Preis | Neubau Gemeindezentrum Nordstadt | Neuss</p>
+                    <p>Evangelische Stadtgemeinde Neuss | 800 m² | Wettbewerb | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2025 | Haus HZW</h3>
+                    <p>Umbau einer Doppelhaushälfte | Köln-Sürth</p>
+                    <p>Privat | 135 m² | LPH 1–4 | Wohnen | Bauen im Bestand | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2025 | Atelier- und Werkstattgebäude AWK</h3>
+                    <p>Aufstockung von Garagen | Köln-Weiss</p>
+                    <p>Privat | 250 m² | LPH 1–2 | Wohnen / Arbeiten | Bauen im Bestand | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2025 | Appartement S11</h3>
+                    <p>Innenraumgestaltung eines Appartements | Gießen</p>
+                    <p>Privat | 65 m² | LPH 1–8 | Wohnen | Bauen im Bestand | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/116-HGK/index.html">2024 | Haus HGK</a></h3>
+                    <p>Neubau eines Wohn- und Atelierhauses | Köln-Bayenthal</p>
+                    <p>Privat | 450 m² | LPH 1–3 | Wohnen / Arbeiten | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/102-KHN/index.html">2024 | Landhaus KHN</a></h3>
+                    <p>Neubau eines Landhauses | Bergisch Gladbach</p>
+                    <p>Privat | 300 m² | LPH 1–8 | Wohnen | Neubau | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2023 | Landhaus DHA</h3>
+                    <p>Neubau eines Landhauses | Krombach</p>
+                    <p>280 m² | LPH 1–2 | Wohnen | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2023 | Galerie LCG</h3>
+                    <p>Neubau einer Kunstgalerie | Fehmarn</p>
+                    <p>Privat | 1.950 m² | LPH 1–2 | Ausstellung | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2023 | Kita EAK</h3>
+                    <p>Erweiterung einer Kindertagesstätte | Oberhausen</p>
+                    <p>Ev. Auferstehungskirchengemeinde | LPH 1–4 | Kindertagesstätte | Neubau | genehmigt / laufendes Projekt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/110-VRD/index.html">2022 | Haus VRD</a></h3>
+                    <p>Neubau eines Einfamilienhauses | Duisburg</p>
+                    <p>Privat | 220 m² | LPH 1–4 | Wohnen | Neubau | fertiggestellt</p>
+                </div>
+            </div>
+
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/112-DHC/index.html">2022 | Doppelhaus DHC</a></h3>
+                    <p>Neubau eines Doppelhauses | Lippstadt</p>
+                    <p>Privat | 2 × 180 m² | LPH 1–3 | Wohnen | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2022 | Waldhaus AJM</h3>
+                    <p>Neubau eines Waldhauses | Bergisch Gladbach</p>
+                    <p>100 m² | LPH 1–2 | Wohnen | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/105-BRV/index.html">2021 | Bürokomplex BRV</a></h3>
+                    <p>Umbau und Sanierung eines Bürogebäudes | Netphen</p>
+                    <p>Kriton Immobilien | 12.000 m² | LPH 1–8 | Bürobau / Gesundheitswesen | Bauen im Bestand | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2021 | Haus GÖR</h3>
+                    <p>Sanierung und Erweiterung eines Mehrfamilienhauses | Lippstadt</p>
+                    <p>Privat | 300 m² | LPH 1–5 | Wohnen | Bauen im Bestand | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2021 | Campus ZPL</h3>
+                    <p>Forschungsprojekt Campus-Universitäten in NRW</p>
+                    <p>Universität Siegen | Essen / Paderborn / Wuppertal | 195.000 / 185.000 / 188.000 m² | Hochschulbau / Campusplanung | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2021 | Büro INV</h3>
+                    <p>Sanierung eines Bürogebäudes</p>
+                    <p>Invers GmbH | 2.500 m² | LPH 1–8 | Bürobau | Bauen im Bestand | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2021 | Büro ABG</h3>
+                    <p>Sanierung eines Bürogebäudes</p>
+                    <p>Autobahn GmbH des Bundes | 850 m² | LPH 1–8 | Bürobau | Bauen im Bestand | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/101-EAK/index.html">2020 | Gemeindehaus EAK</a></h3>
+                    <p>1. Preis | Neubau eines Gemeindehauses | Oberhausen-Osterfeld</p>
+                    <p>Evangelische Auferstehungskirchengemeinde | 650 m² | LPH 1–8 | Versammlungsstätte / Sakralbau | Neubau | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2020 | Tagesklinik Netphen</h3>
+                    <p>Umnutzung eines Bürogebäudes zur Tagesklinik | Netphen</p>
+                    <p>Evangelisches Johanneswerk | 1.300 m² | LPH 1–8 | Gesundheitsbau | Bauen im Bestand | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2019 | Pfarrheim KKV</h3>
+                    <p>2. Preis | Neubau eines Pfarrhauses | Velbert</p>
+                    <p>Kath. Kirchengemeinde St. Michael und Paulus | 500 m² | Versammlungsstätte / Sakralbau | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/104-CUB/index.html">2019 | Institutsgebäude CUB</a></h3>
+                    <p>Neubau eines Forschungsgebäudes für drei Institute der Elektrotechnik | RWTH Aachen</p>
+                    <p>BLB Aachen | 6.100 m² | Hochschulen, Wissenschaft und Forschung | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2019 | Haus SLG</h3>
+                    <p>Umbau und Sanierung eines Einfamilienhauses | Köln-Sürth</p>
+                    <p>Privat | 240 m² | LPH 1–3 | Wohnen | Bauen im Bestand | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/103-HAK/index.html">2018 | Gemeindehaus HAK</a></h3>
+                    <p>Sanierung und Erweiterung eines Gemeindehauses | Haan</p>
+                    <p>Evangelische Kirchengemeinde Haan | 550 m² | Versammlungsstätte | Erweiterungsneubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2017 | Haus RSK</h3>
+                    <p>Umbau und Kernsanierung eines Einfamilienhauses mit Einliegerwohnung | Köln-Deutz</p>
+                    <p>Privat | 250 m² | LPH 1–8 | Wohnen | Bauen im Bestand | fertiggestellt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2017 | Haus ROT</h3>
+                    <p>Neubau eines Einfamilienhauses und Umbau eines Mehrfamilienhauses | Köln-Rodenkirchen</p>
+                    <p>Privat | 170 m² | Wohnen | Neubau / Bauen im Bestand | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2017 | Haus RAZ</h3>
+                    <p>Umbau und Erweiterung eines Einfamilienhauses | Leverkusen-Schlebusch</p>
+                    <p>Privat | 200 m² | LPH 1–2 | Wohnen | Bauen im Bestand | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2016 | Haus CLV</h3>
+                    <p>Sanierung und Erweiterung eines Mehrfamilienhauses um zwei Wohneinheiten | Lippstadt</p>
+                    <p>Privat | 250 m² | LPH 1–7 | Wohnen | Bauen im Bestand | realisiert</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/040-VVW/index.html">2016 | Wohnhochhaus VVW</a></h3>
+                    <p>Neubau von vier Wohn(hoch)häusern mit Luxusappartements | Köln</p>
+                    <p>Privat | 15.000 m² | Wohnen | 1. Preis (Baufeld 1+4) und 2. Preis (Baufeld 2+3) | geladener Realisierungswettbewerb</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2015 | Haus MOU</h3>
+                    <p>Umbau und Sanierung eines Mehrfamilienhauses | Köln-Sülz</p>
+                    <p>Privat | 550 m² | LPH 1–8 | Wohnen | Bauen im Bestand | realisiert</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2014 | Maisonette SVH</h3>
+                    <p>Umbau einer Maisonette-Wohnung in einem denkmalgeschützten Gebäude | Köln, Agnes-Viertel</p>
+                    <p>Privat | 200 m² | LPH 2–8 | Wohnen | Bauen im Bestand | realisiert</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2014 | Landhaus SVR</h3>
+                    <p>Neubau eines Landhauses in Mittel-Schleswig | Rendsburg</p>
+                    <p>Privat | 600 m² | LPH 1–2 | Wohnen | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2014 | Penthaus DNL</h3>
+                    <p>Aufstockung eines Bürogebäudes | Köln, Innenstadt</p>
+                    <p>Privat | 160 m² | LPH 1–4 | Wohnen | Aufstockung | genehmigt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2014 | Maisonette WEY</h3>
+                    <p>Ausbau eines Dachgeschosses | Köln-Sülz</p>
+                    <p>Privat | 170 m² | LPH 1–2 | Wohnen | Bauen im Bestand | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/025-OCT/index.html">2014 | Bürogebäude OCT</a></h3>
+                    <p>Neubau eines Bürogebäudes für ein IT-Unternehmen | Hilden</p>
+                    <p>Octans GmbH | 925 m² | LPH 1–4 | Büro und Gastronomie | Neubau | realisiert</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/026-SLM/index.html">2013 | Haus SLM</a></h3>
+                    <p>Umbau und Aufstockung eines L-Bungalows | Solingen</p>
+                    <p>Privat | 340 m² | LPH 1–8 | Wohnen | Bauen im Bestand | realisiert</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2013 | Mensa DST</h3>
+                    <p>4. Preis | Neubau einer Mensa | Lippstadt</p>
+                    <p>Stadt Lippstadt | 1.350 m² | Gastronomie und Versammlungsstätte | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2012 | Büro- und Laborgebäude Messer</h3>
+                    <p>Neubau eines Büro- und Laborgebäudes | Krefeld-Fichtenhain</p>
+                    <p>Messer Group | 10.500 m² | Forschung | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2012 | Technikum Messer</h3>
+                    <p>Neubau eines Laborgebäudes und Umbau einer Halle in ein Forschungszentrum | Willich</p>
+                    <p>Messer Group | 2.000 m² | Forschung | Neubau und Bauen im Bestand | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/020-NCL/index.html">2011 | Apotheke NCL</a></h3>
+                    <p>Umbau einer Apotheke | Köln-Sülz</p>
+                    <p>Privat | 75 m² | LPH 1–8 | Gewerbe | Bauen im Bestand | realisiert</p>
+                </div>
+            </div>
+
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2011 | Haus FCH</h3>
+                    <p>Umbau und Aufstockung eines Hauses | Köln-Junkersdorf</p>
+                    <p>Privat | 350 m² | LPH 1–4 | Wohnen | Aufstockung | genehmigt</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/010-DCK/index.html">2011 | Haus DCK</a></h3>
+                    <p>Umbau und Kernsanierung eines Doppelhauses | Köln-Sürth</p>
+                    <p>Privat | 240 m² | LPH 1–8 | Wohnen | Bauen im Bestand | realisiert</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2011 | Wohnbunker WYR</h3>
+                    <p>Umnutzung eines Bunkers in ein Wohngebäude | Frankfurt-Ostend</p>
+                    <p>Privat | 240 m² | Wohnen | Bauen im Bestand | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2010 | Werkhof LEH</h3>
+                    <p>Neubau eines Wohn- und Gewerbehauses | Berlin</p>
+                    <p>Privat | 2.650 m² | Wohnen und Gewerbe | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3><a href="projekte/901-TZA/index.html">2010 | Fraunhofer Institut TZA</a></h3>
+                    <p>1. Preis | Neubau eines Transferzentrums für Adaptronik | Darmstadt-Kranichstein</p>
+                    <p>Fraunhofer Institut | 2.300 m² | LPH 1–8 | Forschung | Neubau | realisiert</p>
+                    <p class="kooperation">Federführende Entwurfsleitung von Bartosz Czempiel bei JSWD Architekten (Leistungsphasen 1–5)</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2009 | Penthaus Corboud</h3>
+                    <p>Aufstockung und Sanierung eines Bürogebäudes | Köln-Deutz</p>
+                    <p>Gérard Corboud | 670 m² | Wohnen und Ausstellung | Aufstockung und Sanierung | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2009 | Stadtmuseum SMK</h3>
+                    <p>Erweiterungsbau des Stadtmuseums | Kassel</p>
+                    <p>Stadt Kassel | 2.500 m² | Museum | Neubau und Sanierung | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="werk-item">
+                <div class="werk-inhalt">
+                    <h3>2009 | Haus für die Generation 65+</h3>
+                    <p>Machbarkeitsstudie für eine Wohnanlage in Systembauweise | Friesenhagen</p>
+                    <p>ALHO Systembau GmbH | 9.000 m² | Wohnen | Neubau | abgeschlossen</p>
+                </div>
+            </div>
+
+            <div class="copyright">© 2026 Donnerhack Czempiel Architekten Partnerschaft mbB</div>
+
+        </div>
+    </main>
+
+    <nav id="bottom-nav">
+        <a href="projekte.html">Projekte</a>
+        <span class="sep">|</span>
+        <a href="buero.html">Büro</a>
+        <span class="sep">|</span>
+        <a href="werkliste.html">Werkliste</a>
+        <span class="sep">|</span>
+        <a href="kontakt.html">Kontakt</a>
+    </nav>
+
+    <script>
+    const header = document.getElementById('site-header');
+    function updateHeader() {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    }
+    window.addEventListener('scroll', updateHeader);
+    updateHeader();
+    </script>
+    <script src="projekte.js?v=202612212040"></script>
+    <script src="startbild.js?v=202612221045"></script>
+    <script>
+    // Bildschutz: Rechtsklick und Ziehen nur auf Bildern blockieren
+    document.addEventListener('contextmenu', function(e) {
+        if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', function(e) {
+        if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    </script>
+</body>
+</html>

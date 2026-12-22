@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | DCA Architekten</title>
+    <meta name="description" content="Kontakt zu Donnerhack Czempiel Architekten: Am Greinshof 6, 50999 Köln.">
+    <link rel="canonical" href="https://www.dca.koeln/kontakt.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kontakt | DCA Architekten">
+    <meta property="og:description" content="Kontakt zu Donnerhack Czempiel Architekten in Köln.">
+    <meta property="og:url" content="https://www.dca.koeln/kontakt.html">
+    <meta property="og:image" content="https://www.dca.koeln/hero/DCA%20(1).jpg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="startbild.css?v=202612221045">
+    <style>
+        .kontakt-karte {
+            width: 100%;
+            filter: grayscale(100%);
+        }
+        .kontakt-karte iframe {
+            display: block;
+            width: 100%;
+            height: 50vh;
+            border: 0;
+        }
+        .karten-hinweis {
+            height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            background: #ececec;
+            text-align: center;
+            padding: 2rem;
+        }
+        .karten-hinweis p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: rgba(0,0,0,0.65);
+        }
+        .karten-hinweis button {
+            font-family: inherit;
+            font-size: 1.5rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: #000;
+            color: #fff;
+            border: 0;
+            padding: 1.2rem 2.8rem;
+            cursor: pointer;
+        }
+        .karten-hinweis button:hover { opacity: 0.75; }
+        .kontakt-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 5rem 3rem 2rem;
+        }
+        .kontakt-info .name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 0.2rem;
+        }
+        .kontakt-info .rechtsform {
+            font-size: 1.6rem;
+            color: #000;
+            margin-bottom: 1.5rem;
+        }
+        .kontakt-info p {
+            font-size: 1.6rem;
+            line-height: 1.4;
+            color: #000;
+        }
+        .kontakt-info .qr-code {
+            width: 10rem;
+            margin: 2.5rem auto 1.5rem;
+            cursor: zoom-in;
+        }
+        .kontakt-info .qr-code img {
+            width: 100%;
+            display: block;
+        }
+        /* Lightbox für QR-Code */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.98);
+            z-index: 9000;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+        }
+        .lightbox.aktiv { display: flex; }
+        .lightbox img {
+            max-width: 80vw;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+        .kontakt-info a {
+            color: #000;
+            text-decoration: none;
+        }
+        .kontakt-links {
+            margin-top: 1.5rem;
+            font-size: 1.6rem;
+            color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+        }
+        .kontakt-links a {
+            color: #000;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            padding: 0 2rem;
+            font-weight: 400;
+        }
+        .kontakt-links a:hover { opacity: 0.5; }
+        .kontakt-links .sep {
+            color: rgba(0,0,0,0.3);
+            font-size: 1.6rem;
+        }
+        .kontakt-main {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 13rem;
+            padding-bottom: 9rem;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 600px) {
+            .kontakt-main { padding-top: 14rem; padding-bottom: 9rem; }
+            .kontakt-karte iframe { height: 270px; }
+            .karten-hinweis { height: 270px; }
+            .kontakt-info .name { font-size: 1.6rem; }
+            .kontakt-info .rechtsform { font-size: 1.4rem; }
+            .kontakt-info p { font-size: 1.4rem; line-height: 1.4; }
+            .kontakt-links { font-size: 1.4rem; }
+            .kontakt-links a { font-size: 1.4rem; padding: 0 1rem; }
+            .kontakt-info .qr-code { width: 8rem; }
+        }
+        /* Mobil: normaler Fließtext im Light-Schnitt; Fettes bleibt fett */
+        @media (max-width: 900px) {
+            body { font-weight: 300; }
+            strong, b { font-weight: 700; }
+            .kontakt-links a { font-weight: 300; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="site-header">
+        <h1><a href="index.html" style="color:inherit;text-decoration:none;">Donnerhack Czempiel Architekten</a></h1>
+        <div class="subtitle">Bau- und Raumgestaltung Köln</div>
+    </header>
+
+    <!-- Startbild: ausgeblendet, bis man am Seitenanfang nach oben scrollt (startbild.js) -->
+    <div class="hero" id="hero" data-unterseite hidden>
+        <!-- Navigations-Pfeile -->
+        <button type="button" class="hero-nav hero-nav-left" id="heroPrev" aria-label="Vorheriges Bild">
+            <span class="hero-pfeil" aria-hidden="true">&#8249;</span>
+        </button>
+        <button type="button" class="hero-nav hero-nav-right" id="heroNext" aria-label="Nächstes Bild">
+            <span class="hero-pfeil" aria-hidden="true">&#8250;</span>
+        </button>
+        <div class="scroll-hint" id="scrollHint">
+            <span>Scrollen</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </div>
+
+    <main class="kontakt-main">
+        <!-- Google Maps: laedt erst nach Klick (Zwei-Klick-Loesung, DSGVO) -->
+        <div class="kontakt-karte" id="karte">
+            <div class="karten-hinweis">
+                <p>Hier befindet sich eine Karte von Google Maps.<br>
+                Beim Laden werden Daten an Google übertragen.<br>
+                Details in unserer <a href="datenschutz.html" style="border-bottom:1px solid rgba(0,0,0,0.3);">Datenschutzerklärung</a>.</p>
+                <button type="button" id="karteLaden">Karte laden</button>
+            </div>
+        </div>
+
+        <!-- Kontaktdaten -->
+        <div class="kontakt-info">
+            <div class="name">Donnerhack Czempiel Architekten</div>
+            <div class="rechtsform">Partnerschaft mbB</div>
+            <p>Am Greinshof 6 | 50999 Köln</p>
+            <p id="kontakt-tel"></p>
+            <p id="kontakt-mail"></p>
+
+            <div class="qr-code" onclick="document.getElementById('lightbox').classList.add('aktiv')">
+                <img src="dca_qr.svg" alt="QR-Code zur Website">
+            </div>
+
+            <div class="kontakt-links">
+                <a href="impressum.html">Impressum</a>
+                <span class="sep">|</span>
+                <a href="datenschutz.html">Datenschutz</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="lightbox" id="lightbox" onclick="this.classList.remove('aktiv')">
+        <img src="dca_qr.svg" alt="QR-Code zur Website">
+    </div>
+
+    <nav id="bottom-nav">
+        <a href="projekte.html">Projekte</a>
+        <span class="sep">|</span>
+        <a href="buero.html">Büro</a>
+        <span class="sep">|</span>
+        <a href="werkliste.html">Werkliste</a>
+        <span class="sep">|</span>
+        <a href="kontakt.html">Kontakt</a>
+    </nav>
+
+    <script>
+    const header = document.getElementById('site-header');
+    function updateHeader() {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    }
+    window.addEventListener('scroll', updateHeader);
+    updateHeader();
+
+    // Google Maps erst nach Einwilligung laden
+    document.getElementById('karteLaden').addEventListener('click', function() {
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d20000!2d6.9897!3d50.9059!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bf25a4e4bfffff%3A0x427ef60b8d8b4ca8!2sAm%20Greinshof%206%2C%2050999%20K%C3%B6ln!5e0!3m2!1sde!2sde!4v1700000000000!5m2!1sde!2sde';
+        iframe.loading = 'lazy';
+        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+        iframe.allowFullscreen = true;
+        const karte = document.getElementById('karte');
+        karte.innerHTML = '';
+        karte.appendChild(iframe);
+    });
+
+    // Kontaktdaten zusammensetzen (Spam-/Crawler-Schutz)
+    // Telefonnummer aus Zeichencodes (im Quelltext fuer Bots unlesbar)
+    document.getElementById('kontakt-tel').textContent =
+        String.fromCharCode(43,52,57,32,40,48,41,50,50,51,54,32,51,56,49,57,48,51,54);
+
+    const mailName = ['i','n','f','o'].join('');
+    const mailDomain = ['dca','.','koeln'].join('');
+    document.getElementById('kontakt-mail').textContent = mailName + '@' + mailDomain;
+    </script>
+    <script src="projekte.js?v=202612212040"></script>
+    <script src="startbild.js?v=202612221045"></script>
+    <script>
+    // Bildschutz: Rechtsklick und Ziehen nur auf Bildern blockieren
+    document.addEventListener('contextmenu', function(e) {
+        if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', function(e) {
+        if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    </script>
+</body>
+</html>

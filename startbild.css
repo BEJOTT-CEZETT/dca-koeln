@@ -1,0 +1,97 @@
+/* ============================================
+   STARTBILD – Vollbild-Slideshow
+   Gemeinsam für Startseite, Projekte, Büro, Werkliste und Kontakt.
+   Nach style.css einbinden.
+   ============================================ */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+    background: #e0e0e0;
+}
+.hero[hidden] { display: none; }
+
+.hero-slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.8s ease-in-out;
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+.hero-slide.aktiv { opacity: 1; }
+
+/* Navigations-Pfeile */
+.hero-nav {
+    background: none;
+    border: 0;
+    padding: 0;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+.hero-nav-left  { left: 0;  justify-content: flex-start; }
+.hero-nav-right { right: 0; justify-content: flex-end; }
+.hero-pfeil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 1.5rem;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    font-size: 6rem;
+    font-weight: 600;
+    line-height: 1;
+    color: rgba(255,255,255,0.9);
+    text-shadow: 0 0 8px rgba(0,0,0,0.6);
+}
+.hero-nav:hover .hero-pfeil { opacity: 1; }
+
+/* Scroll-Hinweis */
+.scroll-hint {
+    position: absolute;
+    bottom: 2.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity 0.4s ease;
+    font-weight: 400;
+}
+.scroll-hint span {
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+}
+.scroll-arrow {
+    width: 1px;
+    height: 3.2rem;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.7), transparent);
+    animation: pfeil-puls 1.8s ease-in-out infinite;
+}
+@keyframes pfeil-puls {
+    0%, 100% { opacity: 0.6; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.15); }
+}
+
+/* Unterseiten: Inhalt füllt mindestens einen Bildschirm, damit das
+   Startbild ganz nach oben hinausgleiten kann */
+.hero[data-unterseite] ~ main { min-height: 100vh; }
+/* Bei offenem Startbild übernimmt startbild.js die Wischgesten */
+html.startbild-offen, html.startbild-offen body { touch-action: pinch-zoom; }

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institutsgebäude CUB | DCA Architekten</title>
+    <meta name="description" content="Neubau eines Elektrotechnikinstituts für die RWTH Aachen. DCA Architekten, Köln.">
+    <link rel="canonical" href="https://www.dca.koeln/projekte/104-CUB/index.html">
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Institutsgebäude CUB | DCA Architekten">
+    <meta property="og:description" content="Neubau eines Elektrotechnikinstituts für die RWTH Aachen. DCA Architekten, Köln.">
+    <meta property="og:url" content="https://www.dca.koeln/projekte/104-CUB/index.html">
+    <meta property="og:image" content="https://www.dca.koeln/projekte/104-CUB/bilder/DCA-Titelbild.jpg">
+    <link rel="stylesheet" href="../../style.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-padding-top: 9rem;
+        }
+
+        .projekt-layout {
+            display: grid;
+            grid-template-columns: 38rem 1fr;
+            min-height: 100vh;
+        }
+
+        /* Linke Spalte sticky */
+        .projekt-info {
+            position: sticky;
+            top: 9rem;
+            align-self: start;
+            height: calc(100vh - 9rem);
+            overflow-y: auto;
+            padding: 3rem 6rem 3rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            scrollbar-width: none;
+        }
+        /* Text mittig, solange er passt; ist er länger, beginnt er oben bündig mit dem Bild */
+        .projekt-info > :first-child { margin-top: auto; }
+        .projekt-info > :last-child { margin-bottom: auto; }
+        .projekt-info::-webkit-scrollbar { display: none; }
+
+        .projekt-info h2 {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            line-height: 1.3;
+            margin-bottom: 0.6rem;
+            color: #000;
+        }
+        .projekt-info .untertitel {
+            font-size: 1.5rem;
+            color: #000;
+            margin-bottom: 3rem;
+            line-height: 1.5;
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+        }
+        .info-block { margin-bottom: 2rem; }
+        .info-block h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: #000;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .info-block p { font-size: 1.5rem; line-height: 1.8; color: #000; margin: 0; }
+        .projekt-info h2 { margin-bottom: 0.4rem; }
+        .projekt-info .untertitel { margin-bottom: 2rem; }
+        .info-block .auszeichnung { font-weight: 400; font-size: 1.5rem; }
+        .projekt-beschreibung {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+        .projekt-beschreibung p { font-size: 1.5rem; line-height: 1.8; color: #000; }
+
+        /* Rechte Spalte: Bilder */
+        .projekt-bilder {
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 5rem;
+        }
+        .projekt-bilder .bild-wrap {
+            width: 100%;
+            height: calc(100vh - 9rem);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 3rem 4rem 4rem 4rem;
+            box-sizing: border-box;
+        }
+        .projekt-bilder .bild-wrap img {
+            display: block;
+            max-width: min(75%, calc(100vw - 74rem)); /* bleibt zentriert, hält Abstand zur Textspalte */
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            transform: translateX(-19rem);
+        }
+
+        /* Projekttext: eigene Station nach dem ersten Bild */
+        .projekt-text-block {
+            width: 75%;
+            max-width: 66rem;
+            align-self: center;
+            transform: translateX(-19rem);
+            min-height: calc(100vh - 9rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 3rem 0 4rem;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+        .projekt-text-block p { font-size: 1.5rem; line-height: 1.8; color: #000; margin: 0 0 1.4rem; }
+        .projekt-text-block h4 { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #000; margin: 0 0 0.5rem; }
+        @media (max-width: 900px) {
+            .projekt-text-block { width: 100%; transform: none; min-height: 0; padding: 2rem 2rem 3rem; }
+        }
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.98);
+            z-index: 9000;
+            align-items: center;
+            justify-content: center;
+        }
+        .lightbox.aktiv { display: flex; }
+        .lightbox-bild-wrap {
+            max-width: 92vw;
+            max-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Hover-Pfeile auf dem Bild */
+        .lb-hover-links,
+        .lb-hover-rechts {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            pointer-events: all;
+            font-size: 6rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 600;
+            line-height: 1;
+        }
+        .lb-hover-links  { left: 0;   justify-content: flex-start; padding-left: 1.5rem; }
+        .lb-hover-rechts { right: 0;  justify-content: flex-end;   padding-right: 1.5rem; }
+        .lb-hover-links:hover  { opacity: 1 !important; }
+        .lb-hover-rechts:hover { opacity: 1 !important; }
+        .lightbox-bild-wrap img {
+            max-width: 92vw;
+            max-height: 92vh;
+            object-fit: contain;
+            display: block;
+        }
+        .lightbox-schliessen {
+            position: fixed;
+            top: 2rem; right: 2.4rem;
+            background: none; border: none;
+            color: #000;
+            font-size: 2.8rem;
+            cursor: pointer;
+            z-index: 9001;
+        }
+        .lightbox-schliessen:hover { color: #000; }
+
+        .lightbox-zaehler {
+            position: fixed;
+            bottom: 2rem; left: 50%; transform: translateX(-50%);
+            font-size: 1.3rem;
+            letter-spacing: 0.1em;
+            color: rgba(0,0,0,0.35);
+        }
+
+        @media (max-width: 900px) {
+            .projekt-layout {
+                grid-template-columns: 1fr;
+                padding-top: 0;
+                display: flex;
+                flex-direction: column;
+            }
+            /* Auf Mobile: Bildspalte zuerst, aber nur erstes Bild vor Info */
+            .projekt-info {
+                position: static;
+                height: auto;
+                padding: 2.5rem 2rem 2rem 2rem;
+                order: 2;
+            }
+            .projekt-bilder {
+                order: 1;
+            }
+            /* Erstes Bild: vor dem Infotext, volle Breite */
+            .projekt-bilder .bild-wrap:first-child {
+                margin-top: 7rem;
+            }
+            .projekt-bilder .bild-wrap {
+                height: auto;
+                min-height: 0;
+                padding: 0 0 1.5rem 0;
+            }
+            .projekt-bilder .bild-wrap img {
+                max-width: 100%;
+                max-height: none;
+                width: 100%;
+                height: auto;
+                object-fit: contain;
+                transform: none;
+            }
+            /* Mobil: Titel und Untertitel direkt unter dem ersten Bild (per JS umgehängt) */
+            .mobil-kopf { padding: 2.5rem 2rem 0; }
+            .mobil-kopf h2 {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+                font-size: 1.9rem;
+                font-weight: 700;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+                line-height: 1.3;
+                margin: 0 0 0.4rem;
+                color: #000;
+            }
+            .mobil-kopf .untertitel {
+                font-size: 1.5rem;
+                line-height: 1.5;
+                text-transform: uppercase;
+                letter-spacing: 0.01em;
+                color: #000;
+                margin: 0;
+            }
+            .mobil-kopf + .projekt-text-block { padding-top: 2.5rem; }
+            /* Projektdaten, Team usw. bilden auf Mobil den Abschluss ganz unten */
+            .projekt-info { padding-bottom: 8rem; }
+            /* Mobil: Fließtext (Konzept, Projektdaten, Team) im Light-Schnitt */
+            .info-block p, .info-block .auszeichnung, .projekt-text-block p, .projekt-beschreibung p { font-weight: 300; }
+        }
+
+        /* Abschluss nach dem letzten Bild: Team und Projektnavigation */
+        .projekt-abschluss .abschluss-team p { font-size: 1.5rem; line-height: 1.8; color: #000; margin: 0; }
+        .projekt-abschluss .abschluss-team a { color: inherit; }
+        .projekt-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 3rem;
+            margin-top: 5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(0,0,0,0.15);
+        }
+        .projekt-nav a { color: #000; text-decoration: none; display: block; max-width: 48%; }
+        .projekt-nav a.naechstes { text-align: right; margin-left: auto; }
+        .projekt-nav .nav-label {
+            display: block;
+            font-size: 1.1rem; font-weight: 300; letter-spacing: 0.05em;
+            text-transform: uppercase; margin-bottom: 0.5rem;
+        }
+        .projekt-nav .nav-titel {
+            display: block;
+            font-size: 1.5rem; font-weight: 700; line-height: 1.5;
+            text-transform: uppercase; letter-spacing: 0.01em;
+        }
+        .projekt-nav a:hover .nav-titel { text-decoration: underline; text-underline-offset: 0.3em; }
+        @media (max-width: 900px) {
+            .projekt-abschluss { order: 3; padding: 0 2rem 8rem; }
+            .projekt-info { padding-bottom: 3rem; }
+            .projekt-nav { margin-top: 3rem; }
+            .projekt-abschluss .abschluss-team p { font-weight: 300; }
+        }
+
+        /* Abschluss: nur noch vorheriges/nächstes Projekt mit Vorschaubild aus der Übersicht */
+        .projekt-nav { border-top: none; padding-top: 0; margin-top: 0; gap: 4rem; align-items: flex-start; justify-content: center; }
+        .projekt-nav a.naechstes { margin-left: 0; }
+        .projekt-nav a { max-width: none; flex: 0 1 auto; }
+        .projekt-nav .nav-bild { display: block; margin-bottom: 1.6rem; }
+        .projekt-nav .nav-bild img {
+            display: block; max-width: 100%; height: auto;
+            outline: 1px solid rgba(0,0,0,0.1); outline-offset: -1px; transition: opacity .3s;
+        }
+        /* Vorschaubilder in Schwarz-Weiß, beim Darüberfahren farbig */
+        .projekt-nav .nav-bild img { filter: grayscale(100%); transition: filter .4s ease; }
+        .projekt-nav a:hover .nav-bild img,
+        .projekt-nav a:focus-visible .nav-bild img { filter: grayscale(0%); }
+        @media (min-width: 901px) {
+            /* gleiche Breite und Lage wie die Projektbilder, unabhängig vom Bildformat des Projekts */
+            .projekt-abschluss { width: min(75%, calc(100vw - 74rem)) !important; max-width: none !important; }
+        }
+        @media (max-width: 900px) {
+            .projekt-nav { gap: 1.5rem; }
+            .projekt-nav .nav-bild { margin-bottom: 0.8rem; }
+            .projekt-nav .nav-label { font-size: 0.8rem; white-space: nowrap; letter-spacing: 0.03em; }
+            .projekt-nav .nav-titel { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="site-header" style="background: #fff; padding-bottom: 3rem;">
+        <h1><a href="../../index.html" style="color:inherit;text-decoration:none;">Donnerhack Czempiel Architekten</a></h1>
+        <div class="subtitle">Bau- und Raumgestaltung Köln</div>
+    </header>
+
+    <main>
+        <div class="projekt-layout">
+
+            <aside class="projekt-info">
+                <h2>Institutsgebäude CUB</h2>
+                <div class="untertitel">NEUBAU EINES ELEKTROTECHNIKINSTITUTS FÜR DIE RWTH AACHEN</div>
+
+                <div class="info-block">
+                    <h4>Projektdaten</h4>
+                    <p>Jahr: 2019<br>
+                    Auftraggeber: BLB Aachen, Nutzer: RWTH – Institute ITA, IKS &amp; ITHE<br>
+                    Ort: Aachen<br>
+                    Fläche: 6.100 m²<br>Verfahren: VOF-Verfahren<br>
+                    Status: abgeschlossen</p>
+                </div>
+
+
+            <div class="info-block">
+                    <h4>Team</h4>
+                    <p><a href="../../buero.html#bartosz-czempiel">Bartosz Czempiel</a> in Zusammenarbeit mit Frederik Jaspert und Christian Mammel (JSWD Architekten, Köln)<br>
+Visualisierung: DCA Architekten</p>
+                </div>
+            </aside>
+
+            <div class="projekt-bilder" id="bilderSpalte">
+                <div class="projekt-text-block" id="projektText">
+                    <h4>Konzept</h4>
+                    <p>Für die RWTH Aachen entsteht ein Forschungsgebäude für drei Institute der Elektrotechnik. Der Entwurf ergänzt das bestehende Ensemble aus Cube 1 und Cube 2 um einen dritten Kubus mit angegliedertem Hallen- und Labortrakt.</p>
+                    <p>Grundfläche und Bauhöhe übernimmt er von den beiden bestehenden Cubes. Schon von der Kopernikusstraße aus ist der Neubau als letzter Baustein des Ensembles zu erkennen. Am Ende der Zuwegung wendet er sich mit seinem Eingang den Bestandsbauten zu. Zwischen den drei Kuben entsteht so ein Hof, ein gemeinsames Forum, das Treppen und Rampen über die Höhenversprünge hinweg verbinden. Aus Einzelbauten wird ein Mikrocampus mit eigener Adresse.</p>
+                    <p>Ein zweigeschossiges, über Eck gestelltes Foyer verbindet den Neubau mit Werkstätten, Laboren und Lehrbereichen und schließt ihn zugleich an die beiden Bestandsgebäude an. Im Sockel liegen Labore und Werkräume, im ersten Obergeschoss Seminarräume, darüber die Büros der Institute.</p>
+                    <p>Die Fassade greift das Prinzip der Nachbarbauten auf: horizontale Bänder aus offenen und geschlossenen Flächen. Davor liegt eine zweite Schicht aus schmalen, vertikalen Stabmodulen, die in Tiefe und Neigung variieren. Je nach Blickwinkel überlagern sie sich zu einem bewegten Licht- und Schattenspiel, frontal wirkt die Fassade dagegen nahezu transparent. So fügt sich Cube 3 ruhig in das Konzept der Würfel im Park ein und hat doch eine eigene Gestalt.</p>
+                </div>
+                <div class="projekt-text-block projekt-abschluss" id="projektAbschluss">
+                    <nav class="projekt-nav" id="projektNav" aria-label="Weitere Projekte"></nav>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-schliessen" id="lbSchliessen">&#215;</button>
+        <div class="lightbox-bild-wrap">
+            <div class="lb-hover-links">&#8249;</div>
+            <img id="lbBild" src="" alt="">
+            <div class="lb-hover-rechts">&#8250;</div>
+        </div>
+        <div class="lightbox-zaehler" id="lbZaehler"></div>
+    </div>
+
+    <nav id="bottom-nav">
+        <a href="../../projekte.html">Projekte</a>
+        <span class="sep">|</span>
+        <a href="../../buero.html">Büro</a>
+        <span class="sep">|</span>
+        <a href="../../werkliste.html">Werkliste</a>
+        <span class="sep">|</span>
+        <a href="../../kontakt.html">Kontakt</a>
+    </nav>
+
+    <script src="../../projekte.js"></script>
+    <script>
+    const BILDANZAHL = 5;
+    // Alt-Text der Bilder: Projekttitel, Kurzbeschreibung, Büro
+    const BILD_ALT = (document.querySelector('.projekt-info h2') || {textContent: document.title.split(' | ')[0]}).textContent.trim()
+        + ', ' + ((document.querySelector('meta[name="description"]') || {content: ''}).content.split('. ')[0])
+        + ' – Donnerhack Czempiel Architekten';
+    const BILDORDNER = 'bilder/';
+    const bildPfade = [];
+    for (let i = 1; i <= BILDANZAHL; i++) {
+        bildPfade.push(BILDORDNER + 'DCA (' + i + ').jpg');
+    }
+    const bilderSpalte = document.getElementById('bilderSpalte');
+    bildPfade.forEach((src, index) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'bild-wrap';
+        wrap.dataset.index = index;
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = BILD_ALT + ', Bild ' + (index + 1);
+        img.loading = 'lazy';
+
+        img.onerror = function() { wrap.style.display = 'none'; };
+        wrap.appendChild(img);
+        wrap.addEventListener('click', () => ZOOM_AKTIV ? lightboxOeffnen(index) : zumNaechstenBild(wrap));
+        bilderSpalte.appendChild(wrap);
+    });
+
+    // Header und Nav: weiße Balken damit Bilder nie dahinter verschwinden
+    const headerEl = document.getElementById('site-header');
+    const navEl    = document.getElementById('bottom-nav');
+    const headerH  = headerEl.offsetHeight;
+    const navH     = navEl.offsetHeight;
+
+    // Erstes Bild: Abstand zum Header
+    const ersterWrap = bilderSpalte.querySelector('.bild-wrap');
+    if (ersterWrap) {
+        ersterWrap.style.marginTop = headerH + 'px';
+    }
+
+    // Alle Bilder: max-height dynamisch setzen
+    function bildgroesseSetzen() {
+        const hH = headerEl.offsetHeight;
+        const nH = navEl.offsetHeight;
+        bilderSpalte.querySelectorAll('.bild-wrap').forEach(w => {
+            w.style.maxHeight = (window.innerHeight - hH - nH) + 'px';
+            const img = w.querySelector('img');
+            if (img) img.style.maxHeight = (window.innerHeight - hH - nH - 40) + 'px';
+        });
+    }
+    bildgroesseSetzen();
+    window.addEventListener('resize', bildgroesseSetzen);
+
+    // Header
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // Klick auf ein Bild: zum nächsten Bild springen (nach dem letzten wieder zum ersten).
+    // Die frühere Zoom-Ansicht (Lightbox) lässt sich mit ZOOM_AKTIV = true wieder einschalten.
+    const ZOOM_AKTIV = false;
+    function zumNaechstenBild(wrap) {
+        const wraps = Array.from(bilderSpalte.querySelectorAll('.bild-wrap:not([style*="none"]), .projekt-text-block'));
+        // Mobil: Projektdaten unten als letzte Station, danach geht es wieder nach oben
+        const infoUnten = document.querySelector('.projekt-info');
+        const abschluss = document.getElementById('projektAbschluss');
+        if (window.innerWidth <= 900 && infoUnten) {
+            if (abschluss && wraps.includes(abschluss)) wraps.splice(wraps.indexOf(abschluss), 1);
+            wraps.push(infoUnten);
+            if (abschluss) wraps.push(abschluss);
+        }
+        const i = wraps.indexOf(wrap);
+        if (i < 0 || wraps.length < 2) return;
+        const ziel = wraps[(i + 1) % wraps.length];
+        const headerEl = document.getElementById('site-header');
+        const headerH = headerEl.offsetHeight;
+        let zielTop;
+        if (window.innerWidth > 900) {
+            zielTop = ziel.getBoundingClientRect().top + window.scrollY - headerH;
+        } else {
+            // Mobil: Bild senkrecht mittig im sichtbaren Bereich zwischen Kopf und Menüleiste
+            const img = ziel.querySelector('img') || ziel;
+            let r = img.getBoundingClientRect();
+            // Konzepttext mit Titel darüber: ab dem Titel anzeigen
+            const kopfOben = ziel.previousElementSibling;
+            if (kopfOben && kopfOben.id === 'mobilKopf') {
+                const k = kopfOben.getBoundingClientRect();
+                r = { top: k.top, height: r.bottom - k.top };
+            }
+            const pos = getComputedStyle(headerEl).position;
+            const oben = (pos === 'fixed' || pos === 'sticky') ? headerH : 0;
+            const nav = document.getElementById('bottom-nav');
+            const unten = window.innerHeight - (nav ? nav.offsetHeight : 0);
+            // höher als der sichtbare Bereich (z. B. langer Text): oben bündig statt mittig
+            zielTop = r.height > unten - oben
+                ? window.scrollY + r.top - oben - 16
+                : window.scrollY + r.top + r.height / 2 - (oben + unten) / 2;
+        }
+        window.scrollTo({ top: Math.max(0, zielTop), behavior: 'smooth' });
+    }
+
+    // Projekttext (falls vorhanden) direkt nach dem ersten Bild einordnen; Klick führt weiter
+    (function () {
+        const block = document.getElementById('projektText');
+        if (!block) return;
+        const zweites = bilderSpalte.querySelectorAll('.bild-wrap')[1];
+        if (zweites) bilderSpalte.insertBefore(block, zweites); else bilderSpalte.appendChild(block);
+        block.addEventListener('click', () => zumNaechstenBild(block));
+    })();
+
+
+    // Abschluss (Team + Projektnavigation) hinter das letzte Bild setzen
+    (function () {
+        const block = document.getElementById('projektAbschluss');
+        if (!block) return;
+        bilderSpalte.appendChild(block);
+        block.addEventListener('click', e => { if (!e.target.closest('a')) zumNaechstenBild(block); });
+        const nav = document.getElementById('projektNav');
+        if (!nav || typeof PROJEKTE === 'undefined') return;
+        const ordner = location.pathname.split('/').filter(Boolean).slice(-2, -1)[0];
+        const i = PROJEKTE.findIndex(p => p.ordner === ordner);
+        if (i < 0 || PROJEKTE.length < 2) return;
+        const vor = PROJEKTE[(i - 1 + PROJEKTE.length) % PROJEKTE.length];
+        const nach = PROJEKTE[(i + 1) % PROJEKTE.length];
+        const titel = p => p.titel.split('|')[0].trim();
+        const link = (p, klasse, label) =>
+            '<a class="' + klasse + '" href="../' + p.ordner + '/index.html">' +
+            '<span class="nav-bild"><img src="../' + p.ordner + '/bilder/DCA-Titelbild.jpg" alt="' + titel(p) + '" loading="lazy"></span>' +
+            '<span class="nav-label">' + label + '</span><span class="nav-titel">' + titel(p) + '</span></a>';
+        nav.innerHTML = link(vor, 'vorheriges', '&#8592; Vorheriges Projekt') + link(nach, 'naechstes', 'Nächstes Projekt &#8594;');
+    })();
+
+    // Projekttext genau so breit wie der Titel oben: beginnt bündig mit dem D, endet spätestens am N
+    function textAnTitelAusrichten() {
+        const h1 = document.querySelector('#site-header h1');
+        if (!h1) return;
+        ['projektText'].forEach(id => { const block = document.getElementById(id); if (block) bausteinAusrichten(block, h1); });
+    }
+    function bausteinAusrichten(block, h1) {
+        block.style.width = ''; block.style.maxWidth = ''; block.style.transform = '';
+        if (window.innerWidth <= 900) return;
+        const r = document.createRange();
+        r.selectNodeContents(h1);
+        const t = r.getBoundingClientRect();
+        const abstand = parseFloat(getComputedStyle(h1).letterSpacing) || 0; // Sperrung nach dem letzten Buchstaben abziehen
+        // nie in die linke Textspalte hineinragen: mindestens 50 px Luft
+        const info = document.querySelector('.projekt-info');
+        const infoRechts = info ? info.getBoundingClientRect().right - (parseFloat(getComputedStyle(info).paddingRight) || 0) : 0;
+        const links = Math.max(t.left, infoRechts + 50), rechts = t.right - abstand;
+        if (rechts - links < 400) return;
+        block.style.maxWidth = 'none';
+        block.style.width = (rechts - links) + 'px';
+        const verschiebung = new DOMMatrix(getComputedStyle(block).transform).m41;
+        block.style.transform = 'translateX(' + (verschiebung + links - block.getBoundingClientRect().left) + 'px)';
+    }
+    // Vorschaubilder: ganzes Bild ohne Anschnitt, beide gleich hoch, zusammen so breit wie der Abschluss
+    function abschlussAnBildAusrichten() {
+        const nav = document.getElementById('projektNav');
+        if (!nav) return;
+        const bilder = Array.from(nav.querySelectorAll('.nav-bild img'));
+        if (bilder.length < 2 || bilder.some(i => !i.complete || !i.naturalWidth)) return;
+        const abstand = parseFloat(getComputedStyle(nav).columnGap) || 0;
+        const breite = nav.clientWidth - abstand;
+        const summe = bilder.reduce((s, i) => s + i.naturalWidth / i.naturalHeight, 0);
+        const hoehe = Math.min(breite / summe, window.innerHeight * (window.innerWidth > 900 ? 0.45 : 0.3));
+        bilder.forEach(i => { i.style.height = hoehe + 'px'; i.style.width = (hoehe * i.naturalWidth / i.naturalHeight) + 'px'; });
+    }
+    window.addEventListener('load', abschlussAnBildAusrichten);
+    window.addEventListener('resize', abschlussAnBildAusrichten);
+    setTimeout(() => document.querySelectorAll('#projektNav img').forEach(i => i.addEventListener('load', abschlussAnBildAusrichten)), 0);
+    textAnTitelAusrichten();
+    window.addEventListener('resize', textAnTitelAusrichten);
+    window.addEventListener('load', textAnTitelAusrichten);
+    if (document.fonts) document.fonts.ready.then(textAnTitelAusrichten);
+
+    // Textblock links: mittig, aber nie höher als die Oberkante des ersten Bildes
+    function infoAusrichten() {
+        const info = document.querySelector('.projekt-info');
+        if (!info) return;
+        const erstes = info.firstElementChild, letztes = info.lastElementChild;
+        info.style.paddingTop = '';
+        if (erstes) erstes.style.marginTop = '';
+        if (window.innerWidth <= 900 || !erstes) return;
+        const img = bilderSpalte.querySelector('.bild-wrap img');
+        if (!img || !img.complete || !img.naturalHeight) return;
+        const wrap = img.closest('.bild-wrap');
+        const headerH = document.getElementById('site-header').offsetHeight;
+        const infoOben = parseFloat(getComputedStyle(info).top) || 0;
+        // Oberkante des ersten Bildes, wenn es eingerastet ist, gemessen ab Oberkante der Textspalte
+        const bildOben = headerH + (img.getBoundingClientRect().top - wrap.getBoundingClientRect().top) - infoOben;
+        const hoehe = letztes.getBoundingClientRect().bottom - erstes.getBoundingClientRect().top;
+        const mitte = (info.clientHeight - hoehe) / 2;
+        info.style.paddingTop = Math.max(mitte, bildOben) + 'px';
+        erstes.style.marginTop = '0';
+    }
+    window.addEventListener('load', infoAusrichten);
+    window.addEventListener('resize', () => setTimeout(infoAusrichten, 50));
+    const erstesBildEl = bilderSpalte.querySelector('.bild-wrap img');
+    if (erstesBildEl) erstesBildEl.addEventListener('load', infoAusrichten);
+    if (document.fonts) document.fonts.ready.then(infoAusrichten);
+
+    // Scroll-Snap per JS
+    let scrollSperrt = false;
+    window.addEventListener('wheel', function(e) {
+        const wraps = Array.from(bilderSpalte.querySelectorAll('.bild-wrap:not([style*="none"]), .projekt-text-block'));
+        if (wraps.length === 0 || scrollSperrt) return;
+        const mitte = window.scrollY + window.innerHeight / 2;
+        let aktIndex = 0;
+        wraps.forEach((w, i) => {
+            if (w.getBoundingClientRect().top + window.scrollY <= mitte) aktIndex = i;
+        });
+        // Langer Text, der nicht ganz auf den Bildschirm passt: erst normal zu Ende lesen lassen
+        const akt = wraps[aktIndex];
+        if (akt && akt.classList.contains('projekt-text-block') && window.innerWidth > 900) {
+            const r = akt.getBoundingClientRect();
+            const kopf = document.getElementById('site-header').offsetHeight;
+            const navEl = document.getElementById('bottom-nav');
+            const fuss = window.innerHeight - (navEl ? navEl.offsetHeight : 0);
+            if (e.deltaY > 0 && r.bottom > fuss + 4) return;
+            if (e.deltaY < 0 && r.top < kopf - 4) return;
+        }
+        const naechst = e.deltaY > 0
+            ? (aktIndex + 1) % wraps.length
+            : (aktIndex - 1 + wraps.length) % wraps.length;
+        if (naechst === aktIndex) return;
+        e.preventDefault();
+        scrollSperrt = true;
+        const headerH = document.getElementById('site-header').offsetHeight;
+        const zielTop = wraps[naechst].getBoundingClientRect().top + window.scrollY - headerH;
+        window.scrollTo({ top: zielTop, behavior: 'smooth' });
+        setTimeout(() => { scrollSperrt = false; }, 800);
+    }, { passive: false });
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbBild = document.getElementById('lbBild');
+    const lbZaehler = document.getElementById('lbZaehler');
+    let aktuellerIndex = 0;
+    function sichtbareBilder() {
+        return Array.from(bilderSpalte.querySelectorAll('.bild-wrap:not([style*="none"])'));
+    }
+    function lightboxOeffnen(index) {
+        const bilder = sichtbareBilder();
+        aktuellerIndex = bilder.findIndex(w => parseInt(w.dataset.index) === index);
+        if (aktuellerIndex < 0) aktuellerIndex = 0;
+        lightboxZeigen();
+        lightbox.classList.add('aktiv');
+        document.body.style.overflow = 'hidden';
+    }
+    function lightboxZeigen() {
+        const bilder = sichtbareBilder();
+        lbBild.src = bilder[aktuellerIndex].querySelector('img').src;
+        lbZaehler.textContent = (aktuellerIndex + 1) + ' / ' + bilder.length;
+    }
+    function lightboxSchliessen() {
+        lightbox.classList.remove('aktiv');
+        document.body.style.overflow = '';
+        lbBild.src = '';
+    }
+    function naechstesBild(richtung) {
+        const bilder = sichtbareBilder();
+        aktuellerIndex = (aktuellerIndex + richtung + bilder.length) % bilder.length;
+        lightboxZeigen();
+    }
+    document.getElementById('lbSchliessen').addEventListener('click', lightboxSchliessen);
+    // Klick auf Hover-Bereiche
+    document.querySelector('.lb-hover-links').addEventListener('click', () => naechstesBild(-1));
+    document.querySelector('.lb-hover-rechts').addEventListener('click', () => naechstesBild(1));
+    document.querySelector('.lb-hover-links').style.cursor = 'pointer';
+    document.querySelector('.lb-hover-rechts').style.cursor = 'pointer';
+
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightboxSchliessen(); });
+    document.addEventListener('keydown', e => {
+        if (!lightbox.classList.contains('aktiv')) return;
+        if (e.key === 'Escape') lightboxSchliessen();
+        if (e.key === 'ArrowLeft') naechstesBild(-1);
+        if (e.key === 'ArrowRight') naechstesBild(1);
+    });
+
+    // Mobil: erstes Bild, darunter Titel und Untertitel, dann Konzepttext und weitere Bilder;
+    // Projektdaten, Team usw. bleiben in der Infospalte und stehen damit ganz unten.
+    function mobileReihenfolge() {
+        const info = document.querySelector('.projekt-info');
+        const bilderSpalteEl = document.getElementById('bilderSpalte');
+        if (!info || !bilderSpalteEl) return;
+        let kopf = document.getElementById('mobilKopf');
+        const mobil = window.innerWidth <= 900;
+        if (mobil && !kopf) {
+            const erstesBild = bilderSpalteEl.querySelector('.bild-wrap');
+            const titel = info.querySelector('h2');
+            const unter = info.querySelector('.untertitel');
+            if (!erstesBild || !titel) return;
+            kopf = document.createElement('div');
+            kopf.id = 'mobilKopf';
+            kopf.className = 'mobil-kopf';
+            kopf.appendChild(titel);
+            if (unter) kopf.appendChild(unter);
+            erstesBild.after(kopf);
+            const text = document.getElementById('projektText');
+            if (text) kopf.after(text);
+            const abschluss = document.getElementById('projektAbschluss');
+            if (abschluss) info.after(abschluss);
+        } else if (!mobil && kopf) {
+            // zurück in die linke Spalte, wenn das Fenster breiter wird
+            const unter = kopf.querySelector('.untertitel');
+            if (unter) info.prepend(unter);
+            const titel = kopf.querySelector('h2');
+            if (titel) info.prepend(titel);
+            kopf.remove();
+            const abschluss = document.getElementById('projektAbschluss');
+            if (abschluss) bilderSpalteEl.appendChild(abschluss);
+        }
+    }
+    // Nach dem Befüllen der Galerie ausführen
+    setTimeout(mobileReihenfolge, 0);
+    window.addEventListener('resize', mobileReihenfolge);
+    // Mobil: Klick auf die Projektdaten führt zurück zum ersten Bild (Links bleiben normal klickbar)
+    (function () {
+        const info = document.querySelector('.projekt-info');
+        if (!info) return;
+        info.addEventListener('click', e => {
+            if (window.innerWidth > 900 || e.target.closest('a')) return;
+            zumNaechstenBild(info);
+        });
+    })();
+
+    </script>
+    <script>
+    // Bildschutz: Rechtsklick und Ziehen nur auf Bildern blockieren
+    document.addEventListener('contextmenu', function(e) {
+        if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    document.addEventListener('dragstart', function(e) {
+        if (e.target.tagName === 'IMG') e.preventDefault();
+    });
+    </script>
+</body>
+</html>
