@@ -8,6 +8,7 @@
     <link rel="canonical" href="https://www.dca.koeln/impressum.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="startbild.css?v=202612221045">
     <style>
         .legal-page { max-width: 70rem; margin: 0 auto; padding: 4rem 3rem 8rem; }
         .legal-page h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 3rem; text-align: center; }
@@ -33,6 +34,22 @@
         <h1><a href="index.html" style="color:inherit;text-decoration:none;">Donnerhack Czempiel Architekten</a></h1>
         <div class="subtitle">Bau- und Raumgestaltung Köln</div>
     </header>
+
+    <!-- Startbild: ausgeblendet, bis man am Seitenanfang nach oben scrollt (startbild.js) -->
+    <div class="hero" id="hero" data-unterseite hidden>
+        <!-- Navigations-Pfeile -->
+        <button type="button" class="hero-nav hero-nav-left" id="heroPrev" aria-label="Vorheriges Bild">
+            <span class="hero-pfeil" aria-hidden="true">&#8249;</span>
+        </button>
+        <button type="button" class="hero-nav hero-nav-right" id="heroNext" aria-label="Nächstes Bild">
+            <span class="hero-pfeil" aria-hidden="true">&#8250;</span>
+        </button>
+        <div class="scroll-hint" id="scrollHint">
+            <span>Scrollen</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </div>
+
     <main style="padding-top: 9rem;">
         <div class="legal-page">
             
@@ -121,6 +138,8 @@
         });
     })();
     </script>
+    <script src="projekte.js?v=202612212040"></script>
+    <script src="startbild.js?v=202612221045"></script>
     <script>
     // Bildschutz: Rechtsklick und Ziehen nur auf Bildern blockieren
     document.addEventListener('contextmenu', function(e) {
