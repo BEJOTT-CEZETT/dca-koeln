@@ -67,7 +67,7 @@ img {
     left: 0;
     right: 0;
     z-index: 100;
-    background: transparent;
+    background: #fff;
 }
 
 #site-header h1,
@@ -75,7 +75,8 @@ img {
     color: #000;
 }
 
-#site-header.scrolled {
+/* Nur über dem Startbild ohne weißen Grund (Klasse setzt startbild.js) */
+#site-header.ueber-startbild {
     background: transparent;
 }
 

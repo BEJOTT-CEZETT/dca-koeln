@@ -127,6 +127,15 @@
         scrollHint.style.opacity = window.scrollY > 80 ? '0' : '1';
     }, { passive: true });
 
+    // Schriftzug: über dem Startbild ohne Grund, über dem Seiteninhalt auf Weiß
+    const kopf = document.getElementById('site-header');
+    function kopfGrund() {
+        kopf.classList.toggle('ueber-startbild', !hero.hidden && hero.getBoundingClientRect().bottom > 1);
+    }
+    window.addEventListener('scroll', kopfGrund, { passive: true });
+    window.addEventListener('resize', kopfGrund);
+    kopfGrund();
+
     if (!unterseite) return;
 
     // ---- 2. GLEITEN AUF DEN UNTERSEITEN ----
